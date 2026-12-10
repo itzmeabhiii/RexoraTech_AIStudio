@@ -40,11 +40,20 @@ jobs:
       - name: Build production dist bundle
         run: npm run build
 
-      - name: Verify CNAME and static assets in dist
+      - name: Verify production build
         run: |
           test -f dist/index.html
           test -f dist/CNAME
           test -f dist/data/site-content.json
+          test -n "$(find dist/assets -name '*.js' -print -quit)"
+          test -n "$(find dist/assets -name '*.css' -print -quit)"
+
+          if grep -Eq 'src/main\.tsx|/main\.tsx' dist/index.html; then
+            echo "ERROR: Source TSX file found in production HTML"
+            exit 1
+          fi
+
+          echo "Production build verification successful"
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
