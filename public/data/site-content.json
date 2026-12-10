@@ -1,0 +1,401 @@
+{
+  "schema": "rexoratech-backup",
+  "version": "1.0.0",
+  "backupId": "RXB-PUBLIC",
+  "exportedAt": "2026-12-10T19:50:00.000Z",
+  "metadata": {
+    "siteName": "RexoraTech",
+    "fullName": "Rexora Technologies"
+  },
+  "data": {
+    "settings": {
+      "site_name": "RexoraTech",
+      "full_name": "Rexora Technologies",
+      "website_url": "https://www.rexoratech.in/",
+      "logo_url": "",
+      "favicon_url": "",
+      "primary_color": "#1E40AF",
+      "accent_color": "#0F172A",
+      "contact_email": "rexoratech.dl@gmail.com",
+      "contact_phone": "",
+      "location_text": "",
+      "social_links": [],
+      "footer_text": "Rexora Technologies — Digital presence, workflow automation, and reliable business systems.",
+      "seo_title": "RexoraTech | Transforming Businesses Through Technology & Automation",
+      "seo_description": "RexoraTech (Rexora Technologies) helps businesses establish their digital presence, automate operations, improve productivity, and manage business processes efficiently.",
+      "seo_keywords": "RexoraTech, Rexora Technologies, Business Automation, Web Development, Google Apps Script, Excel Automation, AI Integration, Bookkeeping",
+      "og_image_url": "/images/og_rexora_brand.jpg",
+      "announcement_text": "",
+      "announcement_enabled": false,
+      "updated_at": "2026-12-10T19:50:00.000Z"
+    },
+    "sections": [
+      {
+        "section_key": "home",
+        "title": "Home",
+        "subtitle": "Technology & Business Automation",
+        "description": "We help businesses grow smarter with modern websites, digital solutions, business automation, and intelligent technology.",
+        "is_enabled": true,
+        "is_published": true,
+        "is_locked": false,
+        "display_order": 1,
+        "updated_at": "2026-12-10T19:50:00.000Z",
+        "content": {
+          "headline": "Transforming Businesses Through Technology & Automation.",
+          "subheading": "Rexora Technologies · Digital Systems & Process Automation",
+          "description": "We help businesses grow smarter with modern websites, digital solutions, business automation, and intelligent technology.",
+          "primaryCtaText": "Explore Our Services",
+          "primaryCtaLink": "#services",
+          "secondaryCtaText": "Contact Us",
+          "secondaryCtaLink": "#contact",
+          "heroImageUrl": "/images/hero_rexora_workspace.jpg",
+          "backgroundImageUrl": ""
+        }
+      },
+      {
+        "section_key": "projects",
+        "title": "Projects Delivered",
+        "subtitle": "Portfolio & Implementations",
+        "description": "Web platforms, workflow automation pipelines, and operational tooling built and delivered for real business workflows.",
+        "is_enabled": true,
+        "is_published": true,
+        "is_locked": false,
+        "display_order": 2,
+        "updated_at": "2026-12-10T19:50:00.000Z",
+        "content": {
+          "heading": "Projects Delivered",
+          "subheading": "Verified implementations managed directly by RexoraTech."
+        }
+      },
+      {
+        "section_key": "services",
+        "title": "Services",
+        "subtitle": "Capabilities & Solutions",
+        "description": "End-to-end digital presence, marketing execution, spreadsheet automation, AI workflows, and business compliance support.",
+        "is_enabled": true,
+        "is_published": true,
+        "is_locked": false,
+        "display_order": 3,
+        "updated_at": "2026-12-10T19:50:00.000Z",
+        "content": {
+          "heading": "Services Built for Operational Clarity",
+          "subheading": "Practical technology, automation, and compliance under one roof."
+        }
+      },
+      {
+        "section_key": "about",
+        "title": "About Us",
+        "subtitle": "Rexora Technologies",
+        "description": "RexoraTech is a technology and business automation company that helps businesses establish their digital presence, automate operations, improve productivity, and manage their business processes more efficiently.",
+        "is_enabled": true,
+        "is_published": true,
+        "is_locked": false,
+        "display_order": 4,
+        "updated_at": "2026-12-10T19:50:00.000Z",
+        "content": {
+          "heading": "Engineering Dependable Systems for Everyday Operations",
+          "companyDescription": "RexoraTech (Rexora Technologies) partners with businesses to establish a credible digital presence, eliminate repetitive manual work through structured automation, and keep financial and regulatory processes organized.",
+          "vision": "To make modern web technology and practical business automation straightforward, dependable, and accessible for growing organizations.",
+          "mission": "Deliver clean digital platforms, tailored spreadsheet and script automation, and reliable operational support that save time and reduce errors.",
+          "approach": "Every engagement starts by mapping how your team actually works—identifying manual handoffs, reporting bottlenecks, and customer touchpoints before building sustainable solutions.",
+          "whyChoose": [
+            "Process-first engineering focused on measurable time savings",
+            "Unified support spanning web development, automation, AI, and compliance",
+            "Maintainable tools built on platforms your team already uses",
+            "Clear communication and direct accountability from kickoff to handover"
+          ],
+          "expertise": [
+            "Custom Websites & Web Applications",
+            "Excel, Google Sheets & Apps Script Automation",
+            "AI Integration & Business Process Workflows",
+            "Digital Marketing & Brand Design Assets",
+            "Accounting, Bookkeeping & Filing Assistance"
+          ],
+          "imageUrl": "/images/about_rexora_systems.jpg",
+          "highlightCards": [
+            {
+              "title": "Digital Presence",
+              "description": "Responsive websites, structured brand collateral, and targeted digital campaigns built to convert."
+            },
+            {
+              "title": "Workflow Automation",
+              "description": "Custom Excel macros, Google Sheets pipelines, Apps Script integrations, and AI-assisted workflows."
+            },
+            {
+              "title": "Business Operations",
+              "description": "Structured bookkeeping, GST/TDS/ITR filing assistance, and business registration support."
+            }
+          ]
+        }
+      },
+      {
+        "section_key": "contact",
+        "title": "Contact Us",
+        "subtitle": "Start a Conversation",
+        "description": "Tell us about your project, automation requirement, or service enquiry. Our team responds directly via email.",
+        "is_enabled": true,
+        "is_published": true,
+        "is_locked": false,
+        "display_order": 5,
+        "updated_at": "2026-12-10T19:50:00.000Z",
+        "content": {
+          "heading": "Discuss Your Project or Automation Goal",
+          "description": "Complete the details below to compose a pre-filled enquiry directly in your email application to our team.",
+          "formEnabled": true,
+          "responseExpectation": "Opens your default email application addressed to our team."
+        }
+      }
+    ],
+    "projects": [],
+    "services": [
+      {
+        "id": "d8e81d22-d03d-4aa8-b26b-d0b5dd58b720",
+        "title": "Website Designing & Development",
+        "description": "Modern, responsive business websites and custom web applications engineered for speed, clarity, and search readiness.",
+        "icon_name": "Globe",
+        "image_url": "",
+        "features": [
+          "Custom responsive UI",
+          "SEO-ready structure",
+          "CMS & enquiry forms"
+        ],
+        "starting_price": "",
+        "cta_text": "Enquire About Service",
+        "is_enabled": true,
+        "is_featured": true,
+        "display_order": 1,
+        "created_at": "2026-12-10T19:50:00.000Z",
+        "updated_at": "2026-12-10T19:50:00.000Z"
+      },
+      {
+        "id": "bdf48bc8-44a0-4a1c-a91c-9888291c28dd",
+        "title": "Social Media Account Handling",
+        "description": "Consistent, brand-aligned management of your business social channels with structured publishing calendars.",
+        "icon_name": "Share2",
+        "image_url": "",
+        "features": [
+          "Content calendar management",
+          "Brand-consistent visuals",
+          "Channel optimization"
+        ],
+        "starting_price": "",
+        "cta_text": "Enquire About Service",
+        "is_enabled": true,
+        "is_featured": false,
+        "display_order": 2,
+        "created_at": "2026-12-10T19:50:00.000Z",
+        "updated_at": "2026-12-10T19:50:00.000Z"
+      },
+      {
+        "id": "7ce1c490-a5c4-4b5d-a43f-e1ec159de329",
+        "title": "Facebook & Instagram Advertising",
+        "description": "Targeted Meta ad campaigns structured to capture qualified leads and improve return on ad spend.",
+        "icon_name": "Megaphone",
+        "image_url": "",
+        "features": [
+          "Audience targeting",
+          "Ad creative setup",
+          "Conversion tracking"
+        ],
+        "starting_price": "",
+        "cta_text": "Enquire About Service",
+        "is_enabled": true,
+        "is_featured": false,
+        "display_order": 3,
+        "created_at": "2026-12-10T19:50:00.000Z",
+        "updated_at": "2026-12-10T19:50:00.000Z"
+      },
+      {
+        "id": "1fedb4e2-2757-439e-b98f-ec79e19f16d1",
+        "title": "WhatsApp Marketing",
+        "description": "Structured customer broadcast workflows, catalog messaging, and automated enquiry routing on WhatsApp.",
+        "icon_name": "MessageSquare",
+        "image_url": "",
+        "features": [
+          "Campaign templates",
+          "Audience segmentation",
+          "Lead follow-up flows"
+        ],
+        "starting_price": "",
+        "cta_text": "Enquire About Service",
+        "is_enabled": true,
+        "is_featured": false,
+        "display_order": 4,
+        "created_at": "2026-12-10T19:50:00.000Z",
+        "updated_at": "2026-12-10T19:50:00.000Z"
+      },
+      {
+        "id": "99c0758e-44d0-4090-930f-34319a444aa3",
+        "title": "Pamphlet & Poster Designing",
+        "description": "Print-ready pamphlets, promotional flyers, and crisp digital posters aligned with your visual identity.",
+        "icon_name": "Palette",
+        "image_url": "",
+        "features": [
+          "Print & digital formats",
+          "High-resolution layouts",
+          "Brand typography"
+        ],
+        "starting_price": "",
+        "cta_text": "Enquire About Service",
+        "is_enabled": true,
+        "is_featured": false,
+        "display_order": 5,
+        "created_at": "2026-12-10T19:50:00.000Z",
+        "updated_at": "2026-12-10T19:50:00.000Z"
+      },
+      {
+        "id": "3e947f76-cb1c-4dfd-8ea0-d6d69e8f923a",
+        "title": "Excel Automation",
+        "description": "Automated spreadsheets, dynamic reporting dashboards, VBA macros, and error-free reconciliation templates.",
+        "icon_name": "FileSpreadsheet",
+        "image_url": "",
+        "features": [
+          "Custom formulas & macros",
+          "Automated reporting",
+          "Data validation"
+        ],
+        "starting_price": "",
+        "cta_text": "Enquire About Service",
+        "is_enabled": true,
+        "is_featured": true,
+        "display_order": 6,
+        "created_at": "2026-12-10T19:50:00.000Z",
+        "updated_at": "2026-12-10T19:50:00.000Z"
+      },
+      {
+        "id": "19ca8779-21e0-470d-b094-0c5a2df29749",
+        "title": "Google Sheets Automation",
+        "description": "Connected cloud spreadsheets with live team workflows, automated summaries, and cross-sheet syncing.",
+        "icon_name": "Table2",
+        "image_url": "",
+        "features": [
+          "Live team dashboards",
+          "Automated triggers",
+          "Form-to-sheet pipelines"
+        ],
+        "starting_price": "",
+        "cta_text": "Enquire About Service",
+        "is_enabled": true,
+        "is_featured": false,
+        "display_order": 7,
+        "created_at": "2026-12-10T19:50:00.000Z",
+        "updated_at": "2026-12-10T19:50:00.000Z"
+      },
+      {
+        "id": "eb265d9a-5441-4f8d-b312-2c00df378326",
+        "title": "Google Apps Script Development",
+        "description": "Custom scripts connecting Google Sheets, Docs, Gmail, Drive, and external APIs to eliminate repetitive tasks.",
+        "icon_name": "Code2",
+        "image_url": "",
+        "features": [
+          "Workspace integrations",
+          "Scheduled email & PDF reports",
+          "API connectors"
+        ],
+        "starting_price": "",
+        "cta_text": "Enquire About Service",
+        "is_enabled": true,
+        "is_featured": true,
+        "display_order": 8,
+        "created_at": "2026-12-10T19:50:00.000Z",
+        "updated_at": "2026-12-10T19:50:00.000Z"
+      },
+      {
+        "id": "3f485984-3a28-4c9c-9a5f-c3cd1531ec4d",
+        "title": "Business Process Automation",
+        "description": "End-to-end operational workflow design connecting approvals, notifications, data entry, and client onboarding.",
+        "icon_name": "Workflow",
+        "image_url": "",
+        "features": [
+          "Process mapping",
+          "Automated notifications",
+          "Bottleneck removal"
+        ],
+        "starting_price": "",
+        "cta_text": "Enquire About Service",
+        "is_enabled": true,
+        "is_featured": true,
+        "display_order": 9,
+        "created_at": "2026-12-10T19:50:00.000Z",
+        "updated_at": "2026-12-10T19:50:00.000Z"
+      },
+      {
+        "id": "837a3872-5b48-4f8c-9ef2-78afe028776d",
+        "title": "AI Integration & Business Solutions",
+        "description": "Practical AI assistants, document summarization, smart triage, and workflow helpers tailored to your business data.",
+        "icon_name": "Cpu",
+        "image_url": "",
+        "features": [
+          "AI workflow assistants",
+          "Document processing",
+          "Smart enquiry routing"
+        ],
+        "starting_price": "",
+        "cta_text": "Enquire About Service",
+        "is_enabled": true,
+        "is_featured": true,
+        "display_order": 10,
+        "created_at": "2026-12-10T19:50:00.000Z",
+        "updated_at": "2026-12-10T19:50:00.000Z"
+      },
+      {
+        "id": "cfa8e4b8-9b5e-485c-bfef-6b7b52488ad4",
+        "title": "Accounting & Bookkeeping Solutions",
+        "description": "Organized ledger maintenance, invoice tracking, bank reconciliation, and structured financial record keeping.",
+        "icon_name": "BookOpenCheck",
+        "image_url": "",
+        "features": [
+          "Monthly bookkeeping",
+          "Reconciliation tracking",
+          "Clean financial summaries"
+        ],
+        "starting_price": "",
+        "cta_text": "Enquire About Service",
+        "is_enabled": true,
+        "is_featured": false,
+        "display_order": 11,
+        "created_at": "2026-12-10T19:50:00.000Z",
+        "updated_at": "2026-12-10T19:50:00.000Z"
+      },
+      {
+        "id": "0443a316-4a4b-43ef-9ed1-bff74141a3e6",
+        "title": "GST, TDS, ITR and Business Filing Assistance",
+        "description": "Timely preparation and structured filing support for GST returns, TDS compliance, income tax returns, and renewals.",
+        "icon_name": "FileCheck2",
+        "image_url": "",
+        "features": [
+          "GST & TDS preparation",
+          "ITR filing assistance",
+          "Compliance calendar tracking"
+        ],
+        "starting_price": "",
+        "cta_text": "Enquire About Service",
+        "is_enabled": true,
+        "is_featured": false,
+        "display_order": 12,
+        "created_at": "2026-12-10T19:50:00.000Z",
+        "updated_at": "2026-12-10T19:50:00.000Z"
+      },
+      {
+        "id": "6fc310f9-9aa1-402a-a29a-fb28d5371358",
+        "title": "Business Registrations",
+        "description": "Guidance and documentation support for new business registrations, Udyam, GST registration, and entity setup.",
+        "icon_name": "Building2",
+        "image_url": "",
+        "features": [
+          "Documentation checklist",
+          "Application preparation",
+          "Registration tracking"
+        ],
+        "starting_price": "",
+        "cta_text": "Enquire About Service",
+        "is_enabled": true,
+        "is_featured": false,
+        "display_order": 13,
+        "created_at": "2026-12-10T19:50:00.000Z",
+        "updated_at": "2026-12-10T19:50:00.000Z"
+      }
+    ],
+    "media": []
+  }
+}

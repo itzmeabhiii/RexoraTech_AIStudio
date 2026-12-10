@@ -1,0 +1,6 @@
+{
+  "name": "RexoraTech — Rexora Technologies Official Website",
+  "description": "Official corporate platform and dynamic CMS Admin Panel for RexoraTech (Rexora Technologies), featuring section-level access control, project & service management, enquiry tracking, and JSON backup/restore.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

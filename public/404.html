@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RexoraTech | Redirecting...</title>
+    <script>
+      (function () {
+        var path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+        var allowed = ['home', 'projects', 'services', 'about', 'contact', 'admin'];
+        var target = allowed.indexOf(path) !== -1 ? '/#/' + path : '/';
+        window.location.replace(target);
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Redirecting to <a href="/">RexoraTech</a>...</p>
+  </body>
+</html>
