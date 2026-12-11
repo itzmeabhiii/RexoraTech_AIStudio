@@ -229,10 +229,11 @@ export function createFallbackBundle(): RexoraBackupBundle {
           content: {
             heading: 'Discuss Your Project or Automation Goal',
             description:
-              'Complete the details below to compose a pre-filled enquiry directly in your email application to our team.',
+              'Complete the details below and submit your enquiry directly. Our team receives your query by email and responds promptly.',
             formEnabled: true,
-            responseExpectation: 'Opens your default email application addressed to our team.',
-            web3formsAccessKey: '',
+            responseExpectation:
+              'Submits directly to our team — we typically respond within 1 business day.',
+            web3formsAccessKey: '8cc8caeb-1545-4405-947e-2208131eec87',
           },
         },
       ],

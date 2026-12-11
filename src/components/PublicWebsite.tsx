@@ -1777,7 +1777,10 @@ export default function PublicWebsite({
                           <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
                             <p className="text-xs text-slate-500">
                               {hasWeb3FormsKey
-                                ? 'Submits directly to our inbox via Web3Forms.'
+                                ? c.responseExpectation &&
+                                  !c.responseExpectation.toLowerCase().includes('email app')
+                                  ? c.responseExpectation
+                                  : 'Submits directly to our team — we typically respond within 1 business day.'
                                 : c.responseExpectation ||
                                   `Opens your email app addressed to ${settings.contact_email}.`}
                             </p>
