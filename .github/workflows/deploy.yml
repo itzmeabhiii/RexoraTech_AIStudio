@@ -38,6 +38,9 @@ jobs:
         run: npm run lint
 
       - name: Build production dist bundle
+        env:
+          VITE_WEB3FORMS_ACCESS_KEY: ${{ secrets.VITE_WEB3FORMS_ACCESS_KEY }}
+          VITE_ADMIN_PASSCODE: ${{ secrets.VITE_ADMIN_PASSCODE }}
         run: npm run build
 
       - name: Verify production build

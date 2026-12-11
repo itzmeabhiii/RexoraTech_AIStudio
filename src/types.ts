@@ -34,6 +34,7 @@ export interface ContactSectionContent {
   description: string;
   formEnabled: boolean;
   responseExpectation: string;
+  web3formsAccessKey?: string;
 }
 
 export interface GenericSectionContent {

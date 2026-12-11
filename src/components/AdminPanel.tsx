@@ -7,6 +7,8 @@ import {
   Download,
   Edit3,
   ExternalLink,
+  Eye,
+  EyeOff,
   FileJson,
   FolderKanban,
   History,
@@ -56,6 +58,90 @@ import type {
 import { SERVICE_ICON_OPTIONS, ServiceIcon } from './ServiceIcon.tsx';
 
 type AdminTab = 'overview' | 'content' | 'projects' | 'services' | 'contact' | 'settings';
+
+const ADMIN_SESSION_STORAGE_KEY = 'rexoratech_admin_unlocked_v1';
+const DEFAULT_ADMIN_PASSCODE_SHA256 =
+  '6f2cb9dd8f4b65e24e1c3f3fa5bc57982349237f11abceacd45bbcb74d621c25';
+
+function sha256FallbackHex(input: string): string {
+  const utf8 = unescape(encodeURIComponent(input));
+  const bytes: number[] = [];
+  for (let i = 0; i < utf8.length; i += 1) bytes.push(utf8.charCodeAt(i));
+
+  const K = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+  ];
+  const H = [
+    0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+    0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19,
+  ];
+  const bitLen = bytes.length * 8;
+  bytes.push(0x80);
+  while ((bytes.length % 64) !== 56) bytes.push(0);
+  for (let i = 7; i >= 0; i -= 1) {
+    bytes.push(i < 4 ? (bitLen >>> (i * 8)) & 0xff : 0);
+  }
+  const rotr = (n: number, x: number) => (x >>> n) | (x << (32 - n));
+  const w = new Array<number>(64);
+  for (let offset = 0; offset < bytes.length; offset += 64) {
+    for (let i = 0; i < 16; i += 1) {
+      w[i] =
+        (bytes[offset + i * 4] << 24) |
+        (bytes[offset + i * 4 + 1] << 16) |
+        (bytes[offset + i * 4 + 2] << 8) |
+        bytes[offset + i * 4 + 3];
+    }
+    for (let i = 16; i < 64; i += 1) {
+      const s0 = rotr(7, w[i - 15]) ^ rotr(18, w[i - 15]) ^ (w[i - 15] >>> 3);
+      const s1 = rotr(17, w[i - 2]) ^ rotr(19, w[i - 2]) ^ (w[i - 2] >>> 10);
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+    }
+    let [a, b, c, d, e, f, g, h] = H;
+    for (let i = 0; i < 64; i += 1) {
+      const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e);
+      const ch = (e & f) ^ (~e & g);
+      const temp1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+      const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a);
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const temp2 = (S0 + maj) >>> 0;
+      h = g;
+      g = f;
+      f = e;
+      e = (d + temp1) >>> 0;
+      d = c;
+      c = b;
+      b = a;
+      a = (temp1 + temp2) >>> 0;
+    }
+    H[0] = (H[0] + a) >>> 0;
+    H[1] = (H[1] + b) >>> 0;
+    H[2] = (H[2] + c) >>> 0;
+    H[3] = (H[3] + d) >>> 0;
+    H[4] = (H[4] + e) >>> 0;
+    H[5] = (H[5] + f) >>> 0;
+    H[6] = (H[6] + g) >>> 0;
+    H[7] = (H[7] + h) >>> 0;
+  }
+  return H.map((v) => v.toString(16).padStart(8, '0')).join('');
+}
+
+async function sha256Hex(value: string): Promise<string> {
+  if (typeof crypto !== 'undefined' && crypto.subtle) {
+    const encoded = new TextEncoder().encode(value);
+    const digest = await crypto.subtle.digest('SHA-256', encoded);
+    return Array.from(new Uint8Array(digest))
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('');
+  }
+  return sha256FallbackHex(value);
+}
 
 function MediaField({
   label,
@@ -248,6 +334,18 @@ export default function AdminPanel({
   onDiscardLocalEdits: () => void;
   onNavigatePublic: () => void;
 }) {
+  const [isUnlocked, setIsUnlocked] = useState<boolean>(() => {
+    try {
+      return window.sessionStorage.getItem(ADMIN_SESSION_STORAGE_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+  const [passcodeInput, setPasscodeInput] = useState('');
+  const [showPasscode, setShowPasscode] = useState(false);
+  const [unlockError, setUnlockError] = useState('');
+  const [verifyingPasscode, setVerifyingPasscode] = useState(false);
+
   const [activeTab, setActiveTab] = useState<AdminTab>('overview');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [toast, setToast] = useState<{ msg: string; isError: boolean } | null>(null);
@@ -257,6 +355,135 @@ export default function AdminPanel({
     window.setTimeout(() => {
       setToast((prev) => (prev?.msg === msg ? null : prev));
     }, 4500);
+  }
+
+  async function handleUnlockSubmit(e: FormEvent) {
+    e.preventDefault();
+    setUnlockError('');
+    const candidate = passcodeInput.trim();
+    if (!candidate) {
+      setUnlockError('Please enter the admin passcode.');
+      return;
+    }
+
+    setVerifyingPasscode(true);
+    try {
+      const configuredOverride = (import.meta.env.VITE_ADMIN_PASSCODE || '').trim();
+      let matched = false;
+      if (configuredOverride) {
+        matched = candidate === configuredOverride;
+      } else {
+        const hash = await sha256Hex(candidate);
+        matched = hash === DEFAULT_ADMIN_PASSCODE_SHA256;
+      }
+
+      if (!matched) {
+        setUnlockError('Incorrect passcode. Please try again.');
+        return;
+      }
+
+      try {
+        window.sessionStorage.setItem(ADMIN_SESSION_STORAGE_KEY, '1');
+      } catch {
+        // Ignore sessionStorage restrictions
+      }
+      setPasscodeInput('');
+      setIsUnlocked(true);
+    } finally {
+      setVerifyingPasscode(false);
+    }
+  }
+
+  function handleLockAdmin() {
+    try {
+      window.sessionStorage.removeItem(ADMIN_SESSION_STORAGE_KEY);
+    } catch {
+      // Ignore sessionStorage restrictions
+    }
+    setIsUnlocked(false);
+    setPasscodeInput('');
+    setUnlockError('');
+  }
+
+  if (!isUnlocked) {
+    return (
+      <div className="min-h-screen bg-[#070B19] flex items-center justify-center p-4 sm:p-6">
+        <div className="w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-2xl p-6 sm:p-8 space-y-6">
+          <div className="flex items-start gap-3">
+            <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 border border-blue-100 flex items-center justify-center shrink-0">
+              <Lock className="w-5 h-5" />
+            </div>
+            <div>
+              <h1 className="text-lg font-bold text-slate-900">RexoraTech Admin Access</h1>
+              <p className="text-xs text-slate-600 mt-0.5">
+                Enter the admin passcode to open the local content editor.
+              </p>
+            </div>
+          </div>
+
+          <form onSubmit={handleUnlockSubmit} className="space-y-4">
+            <div>
+              <label htmlFor="admin-passcode" className="block text-xs font-medium text-slate-700 mb-1.5">
+                Admin Passcode
+              </label>
+              <div className="relative">
+                <input
+                  id="admin-passcode"
+                  type={showPasscode ? 'text' : 'password'}
+                  autoFocus
+                  autoComplete="current-password"
+                  value={passcodeInput}
+                  onChange={(e) => setPasscodeInput(e.target.value)}
+                  placeholder="Enter admin passcode"
+                  className="w-full pl-3.5 pr-10 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-700"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPasscode((prev) => !prev)}
+                  aria-label={showPasscode ? 'Hide passcode' : 'Show passcode'}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-500 hover:text-slate-800 cursor-pointer"
+                >
+                  {showPasscode ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
+            </div>
+
+            {unlockError ? (
+              <div
+                role="alert"
+                className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-800"
+              >
+                {unlockError}
+              </div>
+            ) : null}
+
+            <button
+              type="submit"
+              disabled={verifyingPasscode}
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold text-white bg-blue-800 hover:bg-blue-700 disabled:opacity-60 cursor-pointer"
+            >
+              <Unlock className="w-4 h-4" />
+              <span>{verifyingPasscode ? 'Verifying...' : 'Unlock Admin Panel'}</span>
+            </button>
+          </form>
+
+          <div className="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-[11px] text-amber-950 leading-relaxed">
+            <strong className="font-semibold">Local Editing Mode:</strong> This passcode provides a simple browser-side gate for the static editor on GitHub Pages (not server-side authentication). Export <code className="font-mono">site-content.json</code> and commit it to GitHub to publish updates.
+          </div>
+
+          <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+            <button
+              type="button"
+              onClick={onNavigatePublic}
+              className="text-slate-600 hover:text-slate-900 font-medium cursor-pointer"
+            >
+              ← Back to Website
+            </button>
+            <span className="text-slate-400">RexoraTech</span>
+          </div>
+        </div>
+      </div>
+    );
   }
 
   if (loading || !bundle) {
@@ -431,6 +658,15 @@ export default function AdminPanel({
                 <span className="hidden sm:inline">Reset to Published</span>
               </button>
             ) : null}
+
+            <button
+              type="button"
+              onClick={handleLockAdmin}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border border-slate-200 text-slate-700 hover:bg-slate-50 whitespace-nowrap cursor-pointer"
+            >
+              <Lock className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Lock</span>
+            </button>
 
             <button
               type="button"
@@ -1780,7 +2016,7 @@ function ServicesTab({
 }
 
 // ============================================================================
-// 5. CONTACT SETUP TAB (STATIC MAILTO COMPATIBLE)
+// 5. CONTACT SETUP TAB (WEB3FORMS + MAILTO FALLBACK)
 // ============================================================================
 function ContactSetupTab({
   contactSection,
@@ -1803,6 +2039,7 @@ function ContactSetupTab({
   const [heading, setHeading] = useState(c.heading || '');
   const [description, setDescription] = useState(c.description || '');
   const [responseExpectation, setResponseExpectation] = useState(c.responseExpectation || '');
+  const [web3formsAccessKey, setWeb3formsAccessKey] = useState(c.web3formsAccessKey || '');
   const [formEnabled, setFormEnabled] = useState(c.formEnabled !== false);
 
   useEffect(() => {
@@ -1813,6 +2050,7 @@ function ContactSetupTab({
     setHeading(content.heading || '');
     setDescription(content.description || '');
     setResponseExpectation(content.responseExpectation || '');
+    setWeb3formsAccessKey(content.web3formsAccessKey || '');
     setFormEnabled(content.formEnabled !== false);
   }, [settings, contactSection]);
 
@@ -1833,6 +2071,7 @@ function ContactSetupTab({
         heading: heading.trim(),
         description: description.trim(),
         responseExpectation: responseExpectation.trim(),
+        web3formsAccessKey: web3formsAccessKey.trim(),
         formEnabled,
       }
     );
@@ -1842,10 +2081,12 @@ function ContactSetupTab({
   return (
     <div className="space-y-6">
       <div className="bg-blue-50 border border-blue-200 rounded-xl p-5 text-xs text-blue-950 space-y-1.5">
-        <p className="font-semibold">Static Contact Delivery (GitHub Pages)</p>
+        <p className="font-semibold">Static Contact Delivery (Web3Forms + Email Fallback)</p>
         <p className="text-blue-900 leading-relaxed">
-          GitHub Pages hosts static files only and cannot run a backend server or database inbox. Visitor enquiries from the Contact Us section validate inputs and open the visitor&apos;s email application addressed directly to{' '}
-          <strong>{email || 'rexoratech.dl@gmail.com'}</strong> with a pre-filled subject and message.
+          If a <strong>Web3Forms Access Key</strong> is configured below (or via GitHub Actions secret{' '}
+          <code className="font-mono">VITE_WEB3FORMS_ACCESS_KEY</code>), visitor enquiries submit directly via{' '}
+          <code className="font-mono">api.web3forms.com</code>. If left blank, the form opens the visitor&apos;s email application addressed to{' '}
+          <strong>{email || 'rexoratech.dl@gmail.com'}</strong>.
         </p>
       </div>
 
@@ -1873,7 +2114,7 @@ function ContactSetupTab({
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
             <label className="block text-xs font-medium text-slate-700 mb-1">
-              Recipient Email (mailto:)
+              Recipient Email (fallback mailto:)
             </label>
             <input
               type="email"
@@ -1909,6 +2150,22 @@ function ContactSetupTab({
               className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
             />
           </div>
+        </div>
+
+        <div>
+          <label className="block text-xs font-medium text-slate-700 mb-1">
+            Web3Forms Access Key (optional — for direct form submission)
+          </label>
+          <input
+            disabled={contactSection?.is_locked}
+            placeholder="Paste your Web3Forms public access key (or set VITE_WEB3FORMS_ACCESS_KEY in GitHub Secrets)"
+            value={web3formsAccessKey}
+            onChange={(e) => setWeb3formsAccessKey(e.target.value)}
+            className="w-full px-3 py-2 text-sm font-mono border border-slate-200 rounded-lg"
+          />
+          <p className="mt-1 text-[11px] text-slate-500">
+            Note: Any key saved into exported <code className="font-mono">site-content.json</code> is public in your GitHub Pages repository (normal for Web3Forms public access keys, which only allow sending enquiries to your verified email).
+          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1952,7 +2209,7 @@ function ContactSetupTab({
             checked={formEnabled}
             onChange={(e) => setFormEnabled(e.target.checked)}
           />
-          <span>Enable Public Contact Composer Form (mailto:)</span>
+          <span>Enable Public Contact Form</span>
         </label>
       </form>
     </div>

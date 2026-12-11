@@ -11,6 +11,7 @@ import {
   ExternalLink,
   FolderKanban,
   Layers,
+  Lock,
   Mail,
   MapPin,
   Menu,
@@ -345,6 +346,8 @@ export default function PublicWebsite({
   const [enquiryMailtoUrl, setEnquiryMailtoUrl] = useState('');
   const [enquiryCopyText, setEnquiryCopyText] = useState('');
   const [enquiryCopied, setEnquiryCopied] = useState(false);
+  const [enquirySuccess, setEnquirySuccess] = useState(false);
+  const [submittingEnquiry, setSubmittingEnquiry] = useState(false);
   const [enquiryError, setEnquiryError] = useState('');
 
   useEffect(() => {
@@ -447,11 +450,12 @@ export default function PublicWebsite({
     scrollToSection('contact');
   }
 
-  function handleContactSubmit(e: FormEvent) {
+  async function handleContactSubmit(e: FormEvent, web3formsKey?: string) {
     e.preventDefault();
     setEnquiryError('');
     setEnquiryMailtoUrl('');
     setEnquiryCopied(false);
+    setEnquirySuccess(false);
 
     const name = contactForm.name.trim();
     const email = contactForm.email.trim();
@@ -489,8 +493,62 @@ export default function PublicWebsite({
     const mailtoHref = `mailto:${encodeURIComponent(recipient)}?subject=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(bodyText)}`;
+    const copyPayload = `To: ${recipient}\nSubject: ${subject}\n\n${bodyText}`;
 
-    setEnquiryCopyText(`To: ${recipient}\nSubject: ${subject}\n\n${bodyText}`);
+    const activeKey = (web3formsKey || import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '').trim();
+    if (activeKey) {
+      setSubmittingEnquiry(true);
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            access_key: activeKey,
+            subject,
+            from_name: siteData?.settings.site_name || 'RexoraTech',
+            replyto: email,
+            name,
+            email,
+            phone: phone || 'Not provided',
+            company: company || 'Not provided',
+            service_interest: serviceInterest || 'General Enquiry',
+            message,
+          }),
+        });
+        const data = (await res.json()) as { success?: boolean; message?: string };
+        if (res.ok && data.success) {
+          setEnquirySuccess(true);
+          setContactForm({
+            name: '',
+            email: '',
+            phone: '',
+            company: '',
+            service_interest: '',
+            message: '',
+          });
+          return;
+        }
+        setEnquiryError(
+          data.message || 'Unable to submit enquiry via Web3Forms. You can still send via email below.'
+        );
+        setEnquiryCopyText(copyPayload);
+        setEnquiryMailtoUrl(mailtoHref);
+      } catch {
+        setEnquiryError(
+          'Network error while submitting form. Use the direct email button or copy details below.'
+        );
+        setEnquiryCopyText(copyPayload);
+        setEnquiryMailtoUrl(mailtoHref);
+      } finally {
+        setSubmittingEnquiry(false);
+      }
+      return;
+    }
+
+    setEnquiryCopyText(copyPayload);
     setEnquiryMailtoUrl(mailtoHref);
     window.location.href = mailtoHref;
   }
@@ -662,8 +720,19 @@ export default function PublicWebsite({
             })}
           </nav>
 
-          {/* Zone 3: 1 primary action + mobile trigger */}
-          <div className="flex items-center gap-3 shrink-0">
+          {/* Zone 3: Admin access + primary action + mobile trigger */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <a
+              href="#/admin"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigateAdmin();
+              }}
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 hover:text-slate-950 rounded-lg border border-slate-200 hover:border-slate-300 bg-white transition-colors whitespace-nowrap shrink-0 min-h-[40px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700"
+            >
+              <Lock className="w-3.5 h-3.5 text-slate-500" />
+              <span>Admin</span>
+            </a>
             <button
               type="button"
               onClick={() => scrollToSection(contactAvailable ? 'contact' : 'services')}
@@ -898,7 +967,19 @@ export default function PublicWebsite({
                 {sec.title}
               </a>
             ))}
-            <div className="pt-2">
+            <div className="pt-2 space-y-2">
+              <a
+                href="#/admin"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMobileMenuOpen(false);
+                  onNavigateAdmin();
+                }}
+                className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg text-sm font-medium border border-slate-200 text-slate-700 hover:bg-slate-50"
+              >
+                <Lock className="w-4 h-4 text-slate-500" />
+                <span>Admin Panel</span>
+              </a>
               <button
                 type="button"
                 onClick={() => scrollToSection(contactAvailable ? 'contact' : 'services')}
@@ -1421,6 +1502,9 @@ export default function PublicWebsite({
           if (section.section_key === 'contact') {
             const c = section.content as ContactSectionContent;
             const formEnabled = c.formEnabled !== false;
+            const hasWeb3FormsKey = Boolean(
+              (c.web3formsAccessKey || import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '').trim()
+            );
             return (
               <section key="contact" id="contact" className="py-16 sm:py-24 bg-white">
                 <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
@@ -1501,7 +1585,7 @@ export default function PublicWebsite({
                         </div>
                       ) : (
                         <form
-                          onSubmit={handleContactSubmit}
+                          onSubmit={(e) => handleContactSubmit(e, c.web3formsAccessKey)}
                           noValidate
                           className="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-5"
                         >
@@ -1643,13 +1727,28 @@ export default function PublicWebsite({
                             </div>
                           ) : null}
 
+                          {enquirySuccess ? (
+                            <div
+                              role="status"
+                              className="p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950 flex items-start gap-3"
+                            >
+                              <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                              <div>
+                                <p className="font-semibold">Enquiry Sent Successfully</p>
+                                <p className="mt-1 text-emerald-800">
+                                  Thank you for contacting {settings.site_name}. Your message has been sent to our team and we will reply shortly.
+                                </p>
+                              </div>
+                            </div>
+                          ) : null}
+
                           {enquiryMailtoUrl ? (
                             <div
                               role="status"
                               className="p-4 rounded-lg bg-blue-50 border border-blue-200 text-xs sm:text-sm text-blue-950 space-y-2.5"
                             >
                               <p className="font-medium">
-                                Your email application has been opened with this enquiry addressed to{' '}
+                                Your email application is ready with this enquiry addressed to{' '}
                                 <span className="font-semibold">{settings.contact_email}</span>.
                               </p>
                               <p className="text-xs text-blue-800">
@@ -1677,18 +1776,27 @@ export default function PublicWebsite({
 
                           <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
                             <p className="text-xs text-slate-500">
-                              {c.responseExpectation ||
-                                `Opens your email app addressed to ${settings.contact_email}.`}
+                              {hasWeb3FormsKey
+                                ? 'Submits directly to our inbox via Web3Forms.'
+                                : c.responseExpectation ||
+                                  `Opens your email app addressed to ${settings.contact_email}.`}
                             </p>
                             <button
                               type="submit"
-                              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg text-sm font-semibold text-white transition-opacity duration-150 hover:opacity-95 whitespace-nowrap shrink-0 min-h-[44px] cursor-pointer"
+                              disabled={submittingEnquiry}
+                              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg text-sm font-semibold text-white transition-opacity duration-150 hover:opacity-95 disabled:opacity-60 whitespace-nowrap shrink-0 min-h-[44px] cursor-pointer"
                               style={{
                                 background: `linear-gradient(135deg, ${settings.primary_color || '#2563EB'}, #4F46E5)`,
                               }}
                             >
                               <Send className="w-4 h-4" />
-                              <span>Compose in Email App</span>
+                              <span>
+                                {submittingEnquiry
+                                  ? 'Sending Enquiry...'
+                                  : hasWeb3FormsKey
+                                    ? 'Send Enquiry'
+                                    : 'Compose in Email App'}
+                              </span>
                             </button>
                           </div>
                         </form>
@@ -1763,7 +1871,7 @@ export default function PublicWebsite({
                 }}
                 className="hover:text-slate-300 transition-colors"
               >
-                Local Content Editor
+                Admin Panel
               </a>
             </div>
           </div>

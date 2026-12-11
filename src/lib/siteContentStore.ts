@@ -232,6 +232,7 @@ export function createFallbackBundle(): RexoraBackupBundle {
               'Complete the details below to compose a pre-filled enquiry directly in your email application to our team.',
             formEnabled: true,
             responseExpectation: 'Opens your default email application addressed to our team.',
+            web3formsAccessKey: '',
           },
         },
       ],
