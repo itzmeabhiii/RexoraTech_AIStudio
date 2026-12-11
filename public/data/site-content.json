@@ -1,8 +1,8 @@
 {
   "schema": "rexoratech-backup",
   "version": "1.0.0",
-  "backupId": "RXB-CF70F41A",
-  "exportedAt": "2026-12-11T03:38:13.228Z",
+  "backupId": "RXB-E83A648C",
+  "exportedAt": "2026-12-11T04:38:33.081Z",
   "metadata": {
     "siteName": "RexoraTech",
     "fullName": "Rexora Technologies"
@@ -17,8 +17,8 @@
       "primary_color": "#1E40AF",
       "accent_color": "#0F172A",
       "contact_email": "rexoratech.dl@gmail.com",
-      "contact_phone": "",
-      "location_text": "",
+      "contact_phone": "9311013594 / 7290961815",
+      "location_text": "Delhi, India",
       "social_links": [],
       "footer_text": "Rexora Technologies — Digital presence, workflow automation, and reliable business systems.",
       "seo_title": "RexoraTech | Transforming Businesses Through Technology & Automation",
@@ -27,7 +27,7 @@
       "og_image_url": "/images/og_rexora_brand.jpg",
       "announcement_text": "",
       "announcement_enabled": false,
-      "updated_at": "2026-12-11T03:38:13.228Z"
+      "updated_at": "2026-12-11T04:38:33.081Z"
     },
     "sections": [
       {
@@ -132,18 +132,18 @@
         "section_key": "contact",
         "title": "Contact Us",
         "subtitle": "Start a Conversation",
-        "description": "Tell us about your project, automation requirement, or service enquiry. Our team responds directly via email.",
+        "description": "Complete the details below and submit your enquiry directly. Our team receives your query by email and responds promptly.",
         "is_enabled": true,
         "is_published": true,
         "is_locked": false,
         "display_order": 5,
-        "updated_at": "2026-12-10T19:50:00.000Z",
+        "updated_at": "2026-12-11T04:38:00.270Z",
         "content": {
           "heading": "Discuss Your Project or Automation Goal",
           "description": "Complete the details below and submit your enquiry directly. Our team receives your query by email and responds promptly.",
           "formEnabled": true,
           "responseExpectation": "Submits directly to our team — we typically respond within 1 business day.",
-          "web3formsAccessKey": "8cc8caeb-1545-4405-947e-2208131eec87"
+          "web3formsAccessKey": "ac74f769-4f56-4346-a823-cf23e580c163"
         }
       }
     ],
